@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>みちぽと一緒に学ぼう！NotebookLM完全ガイド</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap" rel="stylesheet">
+    <style>
+      body {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 32px 80px;
+        position: relative;
+        box-sizing: border-box;
+        font-family: 'Noto Sans JP', sans-serif;
+        background-color: #ffffff;
+        color: #333333;
+        line-height: 1.8;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: #9b59b6;
+        margin-top: 1.5em;
+        margin-bottom: 0.8em;
+      }
+      h1 {
+        font-size: 2.5em;
+        text-align: center;
+        border-bottom: 3px solid #d7bde2;
+        padding-bottom: 0.5em;
+      }
+      h2 {
+        font-size: 1.8em;
+        border-left: 8px solid #d7bde2;
+        padding-left: 15px;
+        background: #fdeef4;
+        padding: 10px 15px;
+        border-radius: 0 8px 8px 0;
+      }
+      h3 {
+        font-size: 1.4em;
+        border-bottom: 2px dashed #d7bde2;
+        padding-bottom: 5px;
+      }
+      .cover-image {
+        display: block;
+        margin: 0 auto 30px;
+        max-width: 400px;
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(155, 89, 182, 0.3);
+      }
+      .subtitle {
+        text-align: center;
+        font-size: 1.5em;
+        color: #555;
+        margin-bottom: 3em;
+        font-weight: bold;
+      }
+      .michipo-tip {
+        background: #fdeef4;
+        border-left: 6px solid #9b59b6;
+        padding: 20px;
+        margin: 25px 0;
+        border-radius: 8px;
+        font-size: 1.1em;
+        position: relative;
+      }
+      .michipo-tip::before {
+        content: '💜 みちぽのワンポイント';
+        display: block;
+        font-weight: bold;
+        color: #9b59b6;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+      }
+      .screenshot {
+        width: 100%;
+        max-width: 680px;
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(155, 89, 182, 0.2);
+        border: 2px solid #d7bde2;
+        margin: 20px auto;
+        display: block;
+      }
+      .caption {
+        text-align: center;
+        color: #666;
+        font-size: 0.9em;
+        margin-top: 5px;
+        margin-bottom: 15px;
+      }
+      .click-badge {
+        background: #e74c3c;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-weight: bold;
+        font-size: 15px;
+        display: block;
+        width: fit-content;
+        margin: 10px auto 30px;
+        box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+        text-align: center;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 0.95em;
+      }
+      th {
+        background-color: #9b59b6;
+        color: white;
+        padding: 12px;
+        text-align: left;
+        border: 1px solid #ddd;
+      }
+      td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        background-color: #fff;
+      }
+      tr:nth-child(even) td {
+        background-color: #f9f0ff;
+      }
+      .step-box {
+        border: 2px solid #d7bde2;
+        border-radius: 12px;
+        padding: 25px;
+        margin: 30px 0;
+        background-color: #ffffff;
+      }
+      .faq-item {
+        margin-bottom: 20px;
+      }
+      .faq-q {
+        font-weight: bold;
+        color: #9b59b6;
+        background: #fdeef4;
+        padding: 10px;
+        border-radius: 5px;
+      }
+      .faq-a {
+        padding: 10px 15px;
+        color: #444;
+      }
+      .prompt-box {
+        background-color: #f4f4f4;
+        border-left: 5px solid #9b59b6;
+        padding: 15px;
+        font-family: monospace;
+        margin: 15px 0;
+        color: #333;
+      }
+      ul,
+      ol {
+        padding-left: 20px;
+      }
+      li {
+        margin-bottom: 0.5em;
+      }
+    </style>
+  </head>
+  <body style="">
+    <!-- 1. 表紙 -->
+    <div style="text-align: center; padding-top: 40px">
+      <img src="https://www.genspark.ai/api/files/s/9WCOwDZ3?token=Z0FBQUFBQnBwRmRyNW9YR003bUJFX29QS1UtcmlvRklXWGZuMnpLbEhlUjZScWo2OHhLbEtveUt3RGk3dlpSMFRvbVhFWWZtQ01DZTl0MHBrYVNhLXFGUkpXUWVMbTFrUGpXTjZteGJNN3V3MTJWUnBmcTliNDZrNktBSVYwMHRZaFBhS3VCOG1icWxLdlJoQVVwbzYwOEtfRVY2TjUwVVphcUVLbUgzNHh6cnlKZ1VUbnJHU2lQaXZlQV9GcDEzT19CVTRzNF9KaF8ybjFfZmFWdUJWQUlSLTlGWFQ0dVNQSEZBY21fVVF0NGlyNnNVSV8weVFWd0QxUW9TbllQc1BGb3VMZ1J1Q3Q3REFfNFlzMVh2NWVJRC1PQl9pWm5UeVE9PQ" alt="みちぽ" class="cover-image" data-height-listener-added="true">
+      <h1>🎀 みちぽと一緒に学ぼう！<br>NotebookLM完全ガイド</h1>
+      <div class="subtitle">初心者でもわかる！実際の操作画面で学ぶ</div>
+    </div>
+
+    <div style="page-break-after: always"></div>
+
+    <!-- 2. 序文 -->
+    <h2>序文：NotebookLMってなに？</h2>
+    <p>
+      NotebookLMは、Googleが開発した新しいAIアシスタントです。最大の特徴は、<strong>「あなたがアップロードした資料だけ」</strong>を元に回答してくれること。だから、嘘の情報（ハルシネーション）がとても少なく、勉強や仕事のリサーチに最適なんです。
+    </p>
+
+    <h3>ChatGPTやGeminiとの違い</h3>
+    <table>
+      <tbody><tr>
+        <th>機能</th>
+        <th>NotebookLM</th>
+        <th>ChatGPT / Gemini</th>
+      </tr>
+      <tr>
+        <td>情報源</td>
+        <td>アップロードした資料のみ</td>
+        <td>インターネット全体</td>
+      </tr>
+      <tr>
+        <td>信頼性</td>
+        <td>非常に高い（出典付き）</td>
+        <td>嘘をつくことがある</td>
+      </tr>
+      <tr>
+        <td>得意なこと</td>
+        <td>資料の要約、分析、統合</td>
+        <td>創作、一般的な会話</td>
+      </tr>
+    </tbody></table>
+
+    <div class="michipo-tip">
+      はじめまして！みちぽだよ✨ 一緒にNotebookLMをマスターしよう！<br>
+      難しいことは全部みちぽに任せて、まずは楽しく触ってみようね💜
+    </div>
+
+    <!-- 3. STEP 1 -->
+    <div class="step-box">
+      <h2>STEP 1：はじめ方</h2>
+      <p>まずはGoogleアカウントでログインして、新しいノートブックを作りましょう。</p>
+
+      <img src="https://sspark.genspark.ai/cfimages?u1=ztM4EoKzkm%2FCp0Iv0n6iK%2Bk31BwjMJXXSqx9uHXvK%2FIpVoW2DMxJ9ji1ffy317kM%2FuGbSznB0cl00v9wRzzIezp720HOJSlx84atI8fazw%3D%3D&amp;u2=COlXMOuTQ7uVQRdq&amp;width=1024" class="screenshot" alt="NotebookLMトップページ" data-height-listener-added="true">
+      <div class="caption">▲ ① NotebookLMトップページ</div>
+      <div class="click-badge">👆「ノートブックを新規作成」をクリック！</div>
+    </div>
+
+    <!-- 4. STEP 2 -->
+    <div class="step-box">
+      <h2>STEP 2：ソースを追加</h2>
+      <p>AIに読ませたい資料（ソース）を追加します。PDFやWebサイトのURLなど、色々な形式に対応しています。</p>
+
+      <img src="https://sspark.genspark.ai/cfimages?u1=4ip1yMiAaRG5p7QRDVBAQd1aMOh9o2yt3qhczFh2AFWRx2Isn5AT5smZ6qYBncOWGfSJrMlHZ5AiFv8vPmKCz0nsIQBlDLNLLcf2RCZsDg%3D%3D&amp;u2=VQDTkFnzul8hRvKd&amp;width=1024" class="screenshot" alt="ソース追加画面" data-height-listener-added="true">
+      <div class="caption">▲ ② 「ソースを追加」画面</div>
+      <div class="click-badge">👆「＋ソースを追加」をクリック！</div>
+
+      <h3>対応しているファイル形式</h3>
+      <ul>
+        <li>PDFファイル</li>
+        <li>テキストファイル (.txt)</li>
+        <li>Google ドキュメント / スライド</li>
+        <li>WebサイトのURL</li>
+        <li>YouTube動画のURL（字幕があるもの）</li>
+        <li>音声ファイル（MP3など）</li>
+      </ul>
+
+      <div class="michipo-tip">
+        PDF、URL、動画なんでもOKだよ！<br>
+        資料は最大50個まで入れられるから、関連するものは全部入れちゃおう💜
+      </div>
+    </div>
+
+    <!-- 5. STEP 3 -->
+    <div class="step-box">
+      <h2>STEP 3：チャットで質問</h2>
+      <p>資料を読み込んだら、AIに質問してみましょう。要約したり、特定の情報を探したりできます。</p>
+
+      <img src="https://sspark.genspark.ai/cfimages?u1=iHrlDjcxHByvXxkw046kg3HAQ%2B%2B9OUcEipd5SB8flY69vIFhhEly2fCePsNEJt0zpaJEk9JBRaWYqkMWfAQ2AUr2wIO6uAXco6AQIE2XPw%3D%3D&amp;u2=QdiP7%2B%2FhBL%2BNSk%2Fq&amp;width=1024" class="screenshot" alt="チャット画面" data-height-listener-added="true">
+      <div class="caption">▲ ③ チャット画面で質問</div>
+      <div class="click-badge">👆 質問を入力してここに送信！</div>
+
+      <h3>おすすめの質問例（プロンプト）</h3>
+      <div class="prompt-box">
+        「この資料の要点を3つにまとめて」<br>
+        「〇〇について書かれている部分を教えて」<br>
+        「初心者向けにわかりやすく解説して」
+      </div>
+
+      <div class="michipo-tip">
+        質問は具体的にすると良い回答がもらえるよ！<br>
+        回答には「出典番号」が付くから、元の資料のどこに書いてあるかすぐに確認できるんだ✨
+      </div>
+    </div>
+
+    <!-- 6. STEP 4 -->
+    <div class="step-box">
+      <h2>STEP 4：Studio機能</h2>
+      <p>NotebookLMのすごいところはここ！資料を元に、スライドや音声解説を自動で作ってくれます。</p>
+
+      <img src="https://sspark.genspark.ai/cfimages?u1=GM%2F4touVuoNmn9%2FtdAdMBo1a9KRivBUmBOOqBC9ywPGcm719u50b0is7rF%2FizBAUyFrpmpYnjxjnWAbrE9AO6hwl9n7F6tEXbOaQaifjnA%3D%3D&amp;u2=OfoPPOZ3oY0IfHD7&amp;width=1024" class="screenshot" alt="Studioパネル" data-height-listener-added="true">
+      <div class="caption">▲ ④ Studioパネル</div>
+      <div class="click-badge">👆 右側の「Studio」パネルを開こう！</div>
+
+      <h3>STEP 4-1：スライド生成</h3>
+      <p>資料の内容をまとめたプレゼン資料を一瞬で作成します。</p>
+      <img src="https://sspark.genspark.ai/cfimages?u1=s94fABXPK4khTm2yd1kr9Vyk0CfDOcN1T5a1BAza6dU%2FVRTDY6drhTYA4bsWGq4KXPwJmodaQZeyLnM%2F%2FQZpwAaeoMS3mYPiYciBpeLS6A%3D%3D&amp;u2=0m8q8YOudCAMMdP6&amp;width=1024" class="screenshot" alt="スライド生成設定" data-height-listener-added="true">
+      <div class="caption">▲ ⑤ スライド生成設定</div>
+      <div class="click-badge">👆「スライド資料」をクリック！</div>
+
+      <img src="https://sspark.genspark.ai/cfimages?u1=1%2BX7JMC3a0hOeCQMzkkxukBSoFnsZYTQc0i0gk399topkpZR%2BgEZaCpTV27SqiSgkKU5Ue7WC74p8JCxvfKe%2BsypxcKi%2BiDnAak%2FISs1Fw%3D%3D&amp;u2=P5uLv7240U8kIdnK&amp;width=1024" class="screenshot" alt="スライド完成" data-height-listener-added="true">
+      <div class="caption">▲ ⑥ スライド完成！</div>
+      <div class="click-badge">👆 ダウンロードボタンでPDFをゲット！</div>
+
+      <h3>STEP 4-2：Audio Overview（音声解説）</h3>
+      <p>2人のAIホストが、資料の内容について対話形式で楽しく解説してくれます。</p>
+      <img src="https://sspark.genspark.ai/cfimages?u1=9BJei0kJPFxdWD%2BBx%2BIRP4NWKL8u8JlAedhEonyepyjdfQOiZJsVaSkcZumh236kyf56rghYPzMOvQgBB1KYSVfvPlVxksNqYezutqlbUQ%3D%3D&amp;u2=uZKviBl5QhEeHvA9&amp;width=1024" class="screenshot" alt="Audio Overview選択" data-height-listener-added="true">
+      <div class="caption">▲ ⑦ Audio Overview選択</div>
+      <div class="click-badge">👆「音声解説」をクリック！</div>
+
+      <img src="https://sspark.genspark.ai/cfimages?u1=mQ3mFCC6Sz5PHbM66q1qt9ac%2BtXP3HYI0Et4IIQNJCooeUe4DxJ8tgaekGonzi%2Bsh%2Fy7CHVW5%2BeSv%2B1susE5%2FpTNvKq53uv19%2FBKChvk0Q%3D%3D&amp;u2=JyMmkcWf5ujqZ4bM&amp;width=1024" class="screenshot" alt="Audio再生画面" data-height-listener-added="true">
+      <div class="caption">▲ ⑧ Audio再生画面</div>
+      <div class="click-badge">👆 再生ボタンで聴ける！MP3ダウンロードもOK</div>
+
+      <h3>STEP 4-3：データテーブル</h3>
+      <p>文章中のデータを表形式に整理して、Google Sheetsに出力できます。</p>
+      <img src="https://sspark.genspark.ai/cfimages?u1=ZCChF22gleV3BDmUvD7JrebzbqgIiNHH1lVWZ2XG0NkQG%2BwhN0Dt8bIA%2BuRBIiVP8B%2FqjIVsuaAdlwFl8TiVP3egVZm%2BqIFx12DmCuqNFA%3D%3D&amp;u2=Y2pH4UT8I7Sat4vo&amp;width=1024" class="screenshot" alt="データテーブル生成" data-height-listener-added="true">
+      <div class="caption">▲ ⑨ データテーブル生成</div>
+      <div class="click-badge">👆「データテーブル」をクリック！</div>
+
+      <img src="https://sspark.genspark.ai/cfimages?u1=CGv5Xe1GEskuARobFafFdy%2BInauLRYI1DM2n9I17yMN8EXgwH6UxY%2FM4V%2F5UFn9HFUZf3EMttrkxxL0VrzDfTdqa5%2FJDYd9k8owunDLSGg%3D%3D&amp;u2=nbhpiZ4ohZUy%2B3jY&amp;width=1024" class="screenshot" alt="Google Sheetsにエクスポート" data-height-listener-added="true">
+      <div class="caption">▲ ⑩ Google Sheetsにエクスポート</div>
+      <div class="click-badge">👆「Google Sheetsで開く」をクリック！</div>
+    </div>
+
+    <!-- 7. STEP 5 -->
+    <div class="step-box">
+      <h2>STEP 5：Deep Research（自動Web調査）</h2>
+      <p>手持ちの資料がなくても大丈夫！AIがインターネットを使って、あなたの代わりに深くリサーチしてくれます。</p>
+
+      <img src="https://sspark.genspark.ai/cfimages?u1=yWUlvoIklKeQlhisEaV8iQB9sporlGedXgskhZ6fPjhp6OCHk7kN1559%2BeNaIGnMPooVu34Od%2FbCuK9TB%2Fstw3g4dfDASITSDCGt3HqJ%2Bf0JIb4XCN3C5TW1bAyYRqBEB1JQCbI4VFLSFvjD3Pks0O4epXQuPzAlQpd6rswGCBqvOM3pzTboHuCylFn16bvwXVbNLQ%3D%3D&amp;u2=Xi7mBKybDCfaFPEP&amp;width=1024" class="screenshot" alt="Deep Research選択画面" data-height-listener-added="true">
+      <div class="caption">▲ ⑪ 「Deep Research」ボタンをクリック！</div>
+      <div class="click-badge">👆「Deep Research」を選択してクリック！</div>
+
+      <p>
+        調査が終わると、詳しいレポートが自動で作られます。これをソースとして取り込めば、さらにチャットで質問できるようになります。
+      </p>
+
+      <img src="https://sspark.genspark.ai/cfimages?u1=MSaFhjohn6qD9g4bpGDwdFDGTRtEL80mm%2F0I8BchDGIjWNU1gEno2Uj8WyN9xv4Fr83UHMswQ6IjeZAme4q5oaGZIwcFrFQI4TesqQIFijKJ7jmBCxyhtWmWAsCgCOjaSAs%2FT35xf9QlQKD6SKOSYWiRUqigDI9OLJFJbyNsp5nxdYO69a7xV2CC5gxJ9XzeWho8bw%3D%3D&amp;u2=vknkZdsh68sDvB0z&amp;width=1024" class="screenshot" alt="Deep Researchレポート完成画面" data-height-listener-added="true">
+      <div class="caption">▲ ⑫ レポートが完成！「ソースに取り込む」をクリック！</div>
+      <div class="click-badge">👆 レポートをワンクリックでソースに取り込む！</div>
+
+      <h3>Fast Research と Deep Research の違い</h3>
+      <table>
+        <tbody><tr>
+          <th>モード</th>
+          <th>Fast Research</th>
+          <th>Deep Research</th>
+        </tr>
+        <tr>
+          <td>かかる時間</td>
+          <td>数分</td>
+          <td>10分以上</td>
+        </tr>
+        <tr>
+          <td>調査の深さ</td>
+          <td>概要レベル</td>
+          <td>徹底的な深掘り</td>
+        </tr>
+        <tr>
+          <td>用途</td>
+          <td>軽い調べ物</td>
+          <td>本格的なレポート作成</td>
+        </tr>
+      </tbody></table>
+
+      <div class="michipo-tip">
+        AIが自動で調べてくれるなんてすごいよね！<br>
+        自分で検索してまとめる手間が省けるから、時間の節約になるよ💜
+      </div>
+    </div>
+
+    <!-- 8. X活用法 -->
+    <div class="step-box">
+      <h2>🐦 X（Twitter）での活用法</h2>
+      <p>NotebookLMはSNS運用にも大活躍！こんな使い方がおすすめです。</p>
+
+      <ol>
+        <li><strong>長文記事の要約</strong>：URLを貼って「X用に140文字でまとめて」と指示</li>
+        <li><strong>投稿案の量産</strong>：1つのテーマから「5パターンの投稿案を作って」と依頼</li>
+        <li><strong>競合分析</strong>：Deep Researchで競合の話題を調査して差別化</li>
+        <li><strong>過去投稿のリサイクル</strong>：過去の自分の投稿を読み込ませて、文体を真似させる</li>
+        <li><strong>動画から投稿作成</strong>：YouTube動画を読み込んで「要点をスレッド形式で作成」</li>
+      </ol>
+
+      <div class="michipo-tip">
+        SNSもっと効率よく更新できるよ！<br>
+        「みちぽ風の口調で」ってお願いすれば、キャラ作りもバッチリ💜
+      </div>
+    </div>
+
+    <!-- 9. 料金プラン -->
+    <div class="step-box">
+      <h2>💰 料金プラン</h2>
+      <p>基本はずっと無料で使えますが、ヘビーユーザー向けの有料プランもあります。</p>
+
+      <table>
+        <tbody><tr>
+          <th>プラン</th>
+          <th>無料プラン</th>
+          <th>NotebookLM Plus (Pro)</th>
+        </tr>
+        <tr>
+          <td>料金</td>
+          <td>0円</td>
+          <td>月額 約2,900円</td>
+        </tr>
+        <tr>
+          <td>ノートブック数</td>
+          <td>最大100個</td>
+          <td>最大500個</td>
+        </tr>
+        <tr>
+          <td>ソース数</td>
+          <td>各ノート50個まで</td>
+          <td>各ノート300個まで</td>
+        </tr>
+        <tr>
+          <td>Deep Research</td>
+          <td>月5回まで</td>
+          <td>無制限</td>
+        </tr>
+      </tbody></table>
+
+      <div class="michipo-tip">
+        無料でこんなに使えちゃうの？！<br>
+        まずは無料プランで十分！足りなくなったらProを検討してね💜
+      </div>
+    </div>
+
+    <!-- 10. FAQ -->
+    <div class="step-box">
+      <h2>❓ よくある質問 (FAQ)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">Q1. スマホでも使えますか？</div>
+        <div class="faq-a">A. はい！iPhoneもAndroidもアプリが出ています。PCと同じGoogleアカウントで同期されます。</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q2. 資料の内容は学習に使われますか？</div>
+        <div class="faq-a">
+          A. Googleは「個人のノートブックデータはAIの学習には使われない」と明言しています。安心ですね。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q3. 日本語に対応していますか？</div>
+        <div class="faq-a">A. はい、メニューもチャットも完全な日本語対応です。音声解説も日本語で喋ってくれます！</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q4. 間違った情報を言うことはありますか？</div>
+        <div class="faq-a">
+          A. アップロードした資料に間違いがあれば、そのまま回答されます。資料自体が正しいかどうかの確認は必要です。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q5. 誰かと共有できますか？</div>
+        <div class="faq-a">
+          A. はい、Googleドキュメントのように、右上の「共有」ボタンからメールアドレスで招待できます。
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. まとめ -->
+    <div style="text-align: center; margin-top: 50px">
+      <h2>🎓 まとめ</h2>
+      <p>
+        NotebookLMは、あなたの「専属AIリサーチアシスタント」です。<br>
+        資料を読む時間を減らして、考える時間をもっと増やしましょう！
+      </p>
+
+      <div class="michipo-tip">
+        今日から使ってみてね！みちぽも応援してるよ💜<br>
+        わからないことがあったら、またこのガイドを見返してね✨
+      </div>
+
+      <p style="margin-top: 30px; font-size: 0.9em; color: #888">© 2026 NotebookLM Guide by Michipo</p>
+    </div>
+  
+
+</body></html>
